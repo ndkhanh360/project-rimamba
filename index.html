@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="RI-Mamba: Rotation-Invariant Mamba for Robust Text-to-Shape Retrieval">
+  <meta name="keywords" content="Text-to-Shape Retrieval, Point Cloud, Rotation Invariance, State Space Model, Mamba">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RI-Mamba: Rotation-Invariant Mamba for Robust Text-to-Shape Retrieval</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="https://ndkhanh360.github.io/">
+      <span class="icon">
+          <i class="fas fa-home"></i>
+      </span>
+      </a>
+
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">
+          More Research
+        </a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="https://ndkhanh360.github.io/project-occtip/">
+            OccTIP
+          </a>
+          <a class="navbar-item" href="https://openaccess.thecvf.com/content/WACV2023/html/Le_Uncertainty-Aware_Label_Distribution_Learning_for_Facial_Expression_Recognition_WACV_2023_paper.html">
+            LDLVA
+          </a>
+          <a class="navbar-item" href="https://link.springer.com/article/10.1007/s00521-021-06778-x">
+            GLAMOR-Net
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">RI-Mamba: Rotation-Invariant Mamba<br>for Robust Text-to-Shape Retrieval</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://ndkhanh360.github.io/">Khanh Nguyen</a>,</span>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=KACSqS0AAAAJ&hl=en">Dasith de Silva Edirimuni</a>,</span>
+            <span class="author-block">
+              <a href="https://sites.google.com/site/gmjally/home">Ghulam Mubashar Hassan</a>,</span>
+            <span class="author-block">
+              <a href="https://ajmalsaeed.net/">Ajmal Mian</a>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">The University of Western Australia</span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><strong>[CVPR 2026]</strong></span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href="https://arxiv.org/pdf/2602.11673"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2602.11673"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href="https://github.com/ndkhanh360/RI-Mamba"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teaser image -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img src="./static/images/fig1.png" alt="RI-Mamba teaser figure" style="width: 70%; height: auto; display: block; margin: 0 auto;">
+      <h2 class="subtitle has-text-centered">
+        RI-Mamba achieves robust text-to-shape retrieval under arbitrary orientations across 200+ object categories. Unlike existing methods that require canonical poses and support limited categories, RI-Mamba uses rotation-invariant state-space modeling to achieve state-of-the-art performance on the OmniObject3D benchmark with linear-time complexity.
+      </h2>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            3D assets have rapidly expanded in quantity and diversity due to the growing popularity of virtual reality and gaming. As a result, text-to-shape retrieval has become essential in facilitating intuitive search within large repositories. However, existing methods require canonical poses and support few object categories, limiting their real-world applicability where objects can belong to diverse classes and appear in random orientations. To address this challenge, we propose RI-Mamba, the first rotation-invariant state-space model for point clouds. RI-Mamba defines global and local reference frames to disentangle pose from geometry and uses Hilbert sorting to construct token sequences with meaningful geometric structure while maintaining rotation invariance. We further introduce a novel strategy to compute orientational embeddings and reintegrate them via feature-wise linear modulation, effectively recovering spatial context and enhancing model expressiveness. Our strategy is inherently compatible with state-space models and operates in linear time. To scale up retrieval, we adopt cross-modal contrastive learning with automated triplet generation, allowing training on diverse datasets without manual annotation. Extensive experiments demonstrate RI-Mamba's superior representational capacity and robustness, achieving state-of-the-art performance on the OmniObject3D benchmark across more than 200 object categories under arbitrary orientations.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Proposed Method</h2>
+
+        <div class="content has-text-justified">
+          <p>
+            RI-Mamba ensures rotation-invariance and linear complexity through: (1) computing a Global Reference Frame (GRF) and Local Reference Frames (LRFs) via PCA to disentangle object pose from geometric content; (2) leveraging the GRF together with Hilbert sorting to maintain a consistent token ordering under arbitrary rotations while preserving geometric locality; and (3) introducing linear patchwise orientational embeddings derived from the relative poses between the GRF and LRFs.
+          </p>
+          <p>
+            The RI-Mamba block integrates positional and orientational cues into geometric features using Feature-wise Linear Modulation (FiLM), and enhances contextual information flow and robustness through bidirectional scanning.
+          </p>
+          <p>
+            For cross-modal contrastive training, RI-Mamba features are aligned with pretrained CLIP image and text embeddings by optimizing the total InfoNCE objective: <em>L</em> = <em>L</em><sup>P&rarr;T</sup> + <em>L</em><sup>P&harr;I</sup>, where <em>P</em>, <em>I</em>, <em>T</em> denote point cloud, image, and text modalities.
+          </p>
+        </div>
+        <div class="columns is-centered">
+          <div class="column is-full has-text-centered">
+            <img src="./static/images/fig2.png"
+                 alt="RI-Mamba Method"
+                 style="max-width: 80%; margin: 0 auto;"/>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@inproceedings{nguyen2026rimamba,
+  title={RI-Mamba: Rotation-Invariant Mamba for Robust Text-to-Shape Retrieval},
+  author={Nguyen, Khanh and Edirimuni, Dasith de Silva and Hassan, Ghulam Mubashar and Mian, Ajmal},
+  booktitle={CVPR},
+  year={2026}
+}</code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link"
+         href="https://arxiv.org/pdf/2602.11673">
+        <i class="fas fa-file-pdf"></i>
+      </a>
+      <a class="icon-link" href="https://github.com/ndkhanh360/RI-Mamba" class="external-link">
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            We thank the authors of <a
+            href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> that kindly open sourced the template of this website.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
